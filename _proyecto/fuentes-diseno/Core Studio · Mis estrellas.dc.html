@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F2F2">
+<title>Core Studio · Mis estrellas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+body{margin:0;background:#F3F2F2;color:#2F2D27;font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:#2F2D27;text-decoration:none}
+a:hover{color:#7D765F}
+*{box-sizing:border-box}
+button,input{font-family:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #7D765F;outline-offset:2px}
+:root{--by33r-color:#8C7A3E}
+.by33r{--n:var(--by33r-color,currentColor);display:inline-flex;gap:.45em;align-items:baseline;font:500 11px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:lowercase;color:inherit;text-decoration:none}
+.by33r span{opacity:.62;transition:opacity .2s}
+.by33r b{font-weight:800;font-size:1.3em;letter-spacing:.05em;color:transparent;-webkit-text-stroke:.7px var(--n);text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n);animation:by33r-glow 3.2s ease-in-out infinite}
+@supports not (-webkit-text-stroke:1px #000){.by33r b{color:var(--n)}}
+.by33r:hover span,.by33r:focus-visible span{opacity:1}
+.by33r:focus-visible{outline:2px solid var(--n);outline-offset:4px;border-radius:3px}
+@keyframes by33r-glow{0%,100%{text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n)}50%{text-shadow:0 0 4px var(--n),0 0 11px var(--n),0 0 22px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r b{animation:none}}
+.by33r--light b{-webkit-text-stroke:.8px var(--n);text-shadow:0 0 2px var(--n),0 0 6px var(--n);animation:by33r-glow-l 3.2s ease-in-out infinite}
+@keyframes by33r-glow-l{0%,100%{text-shadow:0 0 2px var(--n),0 0 5px var(--n)}50%{text-shadow:0 0 3px var(--n),0 0 8px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r--light b{animation:none}}
+</style>
+<meta name="author" content="33r">
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2F2D27"></rect><text x="50" y="64" font-family="Georgia, serif" font-style="italic" font-size="44" fill="#F3F2F2" text-anchor="middle">★</text></svg></template>
+
+<div style="min-height:100vh;background:#F3F2F2">
+<header style="padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;border-bottom:1px solid #DCD8CC">
+<button onClick="{{ volver }}" aria-label="Volver al inicio" style="width:44px;height:44px;display:grid;place-items:center;border:1px solid #C6C1B2;background:transparent;color:#2F2D27;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;padding:0" style-hover="background:#E5E1D6">←</button>
+<a href="{{ inicio }}" aria-label="Core Studio" style="justify-self:center;display:block;line-height:0"><img src="core/logo/wordmark-negro.png" alt="Core Studio" style="display:block;height:34px;width:auto"></a>
+<span></span>
+</header>
+<sc-if value="{{ demo }}" hint-placeholder-val="{{ false }}"><div style="background:#E5E1D6;text-align:center;padding:7px 12px;font-size:11px;letter-spacing:.16em;font-weight:600;color:#4B483F">MODO DEMO · DATOS DE PRUEBA</div></sc-if>
+
+<main style="max-width:520px;margin:0 auto;padding:24px 18px 72px;display:flex;flex-direction:column;gap:22px">
+
+<sc-if value="{{ vCargando }}" hint-placeholder-val="{{ true }}">
+<p style="margin:0;font-size:16px;color:#4B483F">Cargando tu tarjeta…</p>
+</sc-if>
+
+<sc-if value="{{ vAcceso }}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{ acceder }}" style="display:flex;flex-direction:column;gap:18px;padding-top:12px">
+<h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:52px;line-height:.95;letter-spacing:-.02em">Abre tu <em>tarjeta</em></h1>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#4B483F">Escribe el código que te enviamos por WhatsApp y los últimos 4 números de tu celular.</p>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;letter-spacing:.1em;font-weight:500;color:#4B483F">CÓDIGO
+<input value="{{ aCodigo }}" onInput="{{ onCodigo }}" placeholder="CS-XXXXX" autocapitalize="characters" autocomplete="off" style="font-size:20px;letter-spacing:.08em;padding:15px 16px;border:1px solid #C6C1B2;border-radius:12px;background:#F9F8F7;color:#2F2D27;outline:none;text-transform:uppercase">
+</label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:13px;letter-spacing:.1em;font-weight:500;color:#4B483F">ÚLTIMOS 4 DE TU WHATSAPP
+<input value="{{ a4 }}" onInput="{{ on4 }}" inputmode="numeric" maxlength="4" placeholder="0000" style="font-size:20px;letter-spacing:.3em;padding:15px 16px;border:1px solid #C6C1B2;border-radius:12px;background:#F9F8F7;color:#2F2D27;outline:none">
+</label>
+<sc-if value="{{ hasAErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;color:#9A3B2E">{{ aErr }}</p></sc-if>
+<button type="submit" disabled="{{ aBusy }}" style="border:0;background:#2F2D27;color:#F3F2F2;padding:18px;border-radius:12px;font-size:18px;font-weight:500;cursor:pointer" style-hover="background:#4B483F">{{ aBtn }}</button>
+<p style="margin:0;font-size:14px;color:#6A665A;text-align:center">¿Aún no tienes tarjeta? Pídela en recepción en tu próxima clase.</p>
+<a href="{{ inicio }}" style="align-self:center;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px">¿Aún no eres parte? Tu primera clase es gratis</a>
+</form>
+</sc-if>
+
+<sc-if value="{{ vError }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:12px">
+<h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:44px;line-height:1">No pudimos abrir tu tarjeta</h1>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#4B483F">{{ err }}</p>
+<button onClick="{{ reintentar }}" style="align-self:flex-start;border:1.5px solid #2F2D27;background:transparent;color:#2F2D27;padding:14px 28px;border-radius:999px;font-size:14px;letter-spacing:.12em;font-weight:600;cursor:pointer">INTENTAR DE NUEVO</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ vTarjeta }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:22px">
+<section style="background:#F9F8F7;border:1px solid #DCD8CC;border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<sc-if value="{{ hayQr }}" hint-placeholder-val="{{ false }}"><img src="{{ qr }}" alt="Tu código QR" style="width:220px;height:220px;image-rendering:pixelated"></sc-if>
+<span style="font-size:16px;font-weight:500">Muestra este QR en recepción</span>
+<sc-if value="{{ est }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#6A665A;line-height:1.5">Así sumamos tus estrellas en cada clase, evento o compra.</span></sc-if><sc-if value="{{ noEst }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#6A665A;line-height:1.5">Así marcamos tu asistencia en cada clase.</span></sc-if>
+</section>
+<sc-if value="{{ pushBanner }}" hint-placeholder-val="{{ false }}">
+<section style="background:#2F2D27;color:#F3F2F2;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:12px;letter-spacing:.16em;color:#DCD8CC">RECORDATORIOS</span>
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:28px;line-height:1.1">Activa tus recordatorios</h2>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#DCD8CC;text-wrap:pretty">{{ pushTxt }}</p>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<sc-if value="{{ pushBtnVer }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pushActivar }}" disabled="{{ pushBusy }}" style="border:0;background:#F3F2F2;color:#2F2D27;padding:14px 24px;border-radius:999px;font-size:13px;letter-spacing:.12em;font-weight:500;cursor:pointer;min-height:46px">{{ pushBtn }}</button></sc-if>
+<button onClick="{{ pushCerrar }}" style="border:0;background:transparent;color:#DCD8CC;font-size:13px;text-decoration:underline;cursor:pointer;padding:12px 0;min-height:44px">Ahora no</button>
+</div>
+<sc-if value="{{ hayPushErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#F0B8AC">{{ pushErr }}</p></sc-if>
+</section>
+</sc-if>
+
+<section style="background:#2F2D27;color:#F3F2F2;border-radius:28px;padding:28px 24px 26px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+<span style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:400"><img src="core/logo/iso-blanco.png" alt="Core Studio" style="display:block;height:30px;width:auto;opacity:.92">Hola, {{ primer }}</span>
+<span style="font-size:13px;letter-spacing:.12em;color:#DCD8CC">{{ codigo }}</span>
+</div>
+<sc-if value="{{ noEst }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;letter-spacing:.2em;font-weight:500;color:#DCD8CC">ESTRELLAS Y PREMIOS</span>
+<span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:56px;line-height:.9;letter-spacing:-.02em">Próximamente</span>
+<span style="font-size:15px;line-height:1.5;color:#DCD8CC;text-wrap:pretty">Muy pronto vas a sumar estrellas por entrenar y canjearlas por beneficios.</span>
+</div>
+</sc-if>
+<sc-if value="{{ est }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;letter-spacing:.2em;font-weight:500;color:#DCD8CC">TU NIVEL</span>
+<span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:92px;line-height:.85;letter-spacing:-.02em">{{ nivel }}</span>
+</div>
+<div style="display:flex;align-items:baseline;gap:10px">
+<span style="font-size:52px;font-weight:300;line-height:1;letter-spacing:-.02em">{{ estrellas }}</span>
+<span style="font-size:18px;color:#DCD8CC">★ estrellas</span>
+</div>
+<sc-if value="{{ haySig }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="height:6px;border-radius:999px;background:rgba(243,242,242,.18);overflow:hidden"><div style="height:100%;width:{{ pct }};background:linear-gradient(90deg,#A69E85,#CFC8B3);border-radius:999px"></div></div>
+<span style="font-size:15px;color:#DCD8CC">{{ faltan }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ esMax }}" hint-placeholder-val="{{ false }}">
+<span style="font-size:15px;color:#DCD8CC">Llegaste al nivel más alto. Gracias por tu constancia.</span>
+</sc-if>
+</sc-if>
+</section>
+
+<sc-if value="{{ mcHay }}" hint-placeholder-val="{{ false }}">
+<section style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">My <em>Core</em></h2><sc-if value="{{ mcVer }}" hint-placeholder-val="{{ true }}"><button onClick="{{ mcAbrirEdit }}" style="border:1px solid #2F2D27;background:transparent;color:#2F2D27;border-radius:999px;padding:7px 16px;font-size:12px;letter-spacing:.12em;font-weight:600;cursor:pointer">EDITAR</button></sc-if></div>
+<sc-if value="{{ hayMcMsg }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#2F2D27;color:#F3F2F2;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4">{{ mcMsg }}</div></sc-if>
+<sc-if value="{{ hayMcErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#9A3B2E">{{ mcErr }}</p></sc-if>
+<div style="background:#F9F8F7;border:1px solid #DCD8CC;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:16px">
+<label aria-label="Cambiar foto de perfil" style="flex:none;position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#2F2D27;border:1.5px solid #A69E85;display:grid;place-items:center;cursor:pointer">
+<sc-if value="{{ mcHayAvatar }}" hint-placeholder-val="{{ false }}"><img src="{{ mcAvatar }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></sc-if>
+<sc-if value="{{ mcSinAvatar }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Bodoni Moda',serif;font-size:30px;color:#F3F2F2">{{ mcIniciales }}</span></sc-if>
+<input type="file" accept="image/*" onChange="{{ mcSubirAvatar }}" style="position:absolute;inset:0;opacity:0;cursor:pointer">
+</label>
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:20px;font-weight:500;line-height:1.25">{{ mcNombre }}</span><span style="font-size:13px;color:#6A665A">{{ mcAvatarTxt }}</span></div>
+</div>
+
+<sc-if value="{{ mcVer }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px">
+<sc-for list="{{ mcDatos }}" as="x" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:3px;min-width:0;grid-column:{{ x.col }}"><span style="font-size:11px;letter-spacing:.14em;color:#6A665A">{{ x.k }}</span><span style="font-size:16px;font-weight:500;line-height:1.35;color:{{ x.c }};white-space:pre-wrap">{{ x.v }}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #E9E6DE;padding-top:14px">
+<span style="font-size:11px;letter-spacing:.14em;color:#6A665A">MIS OBJETIVOS</span>
+<sc-if value="{{ mcHayObj }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ mcObjs }}" as="o" hint-placeholder-count="2"><span style="background:#E5E1D6;border-radius:999px;padding:7px 14px;font-size:14px">{{ o }}</span></sc-for></div></sc-if>
+<sc-if value="{{ mcSinObj }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#6A665A">Aún no los defines. Toca Editar.</span></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:.14em;color:#6A665A">SALUD Y CUIDADOS</span>
+<span style="font-size:15px;line-height:1.5;white-space:pre-wrap">{{ mcLes }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ mcEditando }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:12px;letter-spacing:.14em;color:#4B483F">NACIMIENTO</span><input type="date" value="{{ meNac }}" onInput="{{ onMeNac }}" style="font-family:'Jost',sans-serif;font-size:16px;padding:12px;border:1px solid #C6C1B2;border-radius:12px;background:#F9F8F7;color:#2F2D27;outline:none;min-width:0"></label>
+<label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:12px;letter-spacing:.14em;color:#4B483F">SEDE HABITUAL</span><input value="{{ meSede }}" onInput="{{ onMeSede }}" placeholder="Ej. Cumbayá" style="font-family:'Jost',sans-serif;font-size:16px;padding:12px;border:1px solid #C6C1B2;border-radius:12px;background:#F9F8F7;color:#2F2D27;outline:none;min-width:0"></label>
+</div>
+<span style="font-size:12px;letter-spacing:.14em;color:#4B483F">¿QUÉ QUIERES LOGRAR?</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ meObjs }}" as="o" hint-placeholder-count="6"><button type="button" onClick="{{ o.pick }}" style="border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};padding:9px 14px;border-radius:999px;font-size:14px;cursor:pointer">{{ o.label }}</button></sc-for></div>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.14em;color:#4B483F">PATOLOGÍAS, LESIONES O RESTRICCIONES</span><textarea value="{{ meLes }}" onInput="{{ onMeLes }}" rows="3" placeholder="Ej. Dolor de rodilla izquierda, hipotiroidismo, embarazo de 12 semanas…" style="font-family:'Jost',sans-serif;font-size:16px;line-height:1.45;padding:12px 14px;border:1px solid #C6C1B2;border-radius:12px;background:#F9F8F7;color:#2F2D27;outline:none;resize:vertical"></textarea></label>
+<span style="font-size:13px;line-height:1.5;color:#6A665A">Si cambias esto, tu coach recibe un aviso para cuidarte en clase.</span>
+<div style="display:flex;gap:8px"><button onClick="{{ mcGuardar }}" disabled="{{ mcBusy }}" style="flex:1;border:0;background:#2F2D27;color:#F3F2F2;padding:15px;border-radius:999px;font-size:13px;letter-spacing:.12em;font-weight:500;cursor:pointer">{{ mcGuardarTxt }}</button><button onClick="{{ mcCancelar }}" style="border:1px solid #C6C1B2;background:transparent;color:#2F2D27;padding:15px 20px;border-radius:999px;font-size:13px;cursor:pointer">Cancelar</button></div>
+</div>
+</sc-if>
+</div>
+
+<div style="background:#2F2D27;color:#F3F2F2;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-size:12px;letter-spacing:.16em;color:#DCD8CC">MI ASISTENCIA · {{ mcDias }} DÍAS</span><span style="font-size:36px;font-weight:300;line-height:1">{{ mcPct }}</span></div><div style="height:6px;border-radius:999px;background:#4B483F;overflow:hidden"><div style="height:100%;width:{{ mcPctW }};background:#CFC8B3;border-radius:999px"></div></div><span style="font-size:13px;color:#DCD8CC">{{ mcPctTxt }}</span></div>
+</section>
+</sc-if>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Reserva tu <em>clase</em></h2><button onClick="{{ agRecargar }}" style="border:0;background:transparent;font-size:13px;color:#6A665A;text-decoration:underline;cursor:pointer;padding:6px 0">Actualizar</button></div>
+<sc-if value="{{ hayAgProx }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;letter-spacing:.18em;font-weight:500;color:#4B483F">TUS PRÓXIMAS CLASES</span><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ agProx }}" as="p" hint-placeholder-count="1"><span style="background:#E5E1D6;border-radius:999px;padding:7px 12px;font-size:13px">{{ p.txt }}</span></sc-for></div></div></sc-if>
+<sc-if value="{{ hayAgMsg }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#2F2D27;color:#F3F2F2;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4">{{ agMsg }}</div></sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="display:flex;gap:4px;border:1px solid #DCD8CC;background:#F9F8F7;border-radius:999px;padding:4px;align-self:flex-start"><sc-for list="{{ agSedes }}" as="s" hint-placeholder-count="2"><button type="button" onClick="{{ s.pick }}" style="border:0;background-color:{{ s.bg }};color:{{ s.fg }};padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;min-height:44px">{{ s.label }}</button></sc-for></div>
+<div style="display:flex;gap:4px;border:1px solid #DCD8CC;background:#F9F8F7;border-radius:999px;padding:4px;align-self:flex-start"><sc-for list="{{ agMods }}" as="s" hint-placeholder-count="2"><button type="button" onClick="{{ s.pick }}" style="border:0;background-color:{{ s.bg }};color:{{ s.fg }};padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;min-height:44px">{{ s.label }}</button></sc-for></div>
+</div>
+<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px"><sc-for list="{{ agDias }}" as="d" hint-placeholder-count="6"><button onClick="{{ d.pick }}" style="flex:none;min-width:58px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 10px;border-radius:16px;border:1px solid {{ d.bd }};background:{{ d.bg }};color:{{ d.fg }};cursor:pointer"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase">{{ d.dow }}</span><span style="font-size:20px;font-weight:500;line-height:1.1">{{ d.num }}</span></button></sc-for></div>
+<sc-for list="{{ agLista }}" as="c" hint-placeholder-count="3">
+<div style="opacity:{{ c.op }};background:#F9F8F7;border:1px solid #DCD8CC;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<span style="align-self:flex-start;border:1px solid #2F2D27;border-radius:999px;padding:3px 10px;font-size:11px;letter-spacing:.14em;font-weight:600">{{ c.sede }}</span>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Bodoni Moda',serif;font-size:32px;line-height:1">{{ c.hora }}</span><span style="font-size:15px;font-weight:500">{{ c.tipo }}</span></div><span style="font-size:13px;color:#6A665A">{{ c.coach }}</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:14px">{{ c.cupos }}</span><div style="height:5px;border-radius:999px;background:#E9E6DE;overflow:hidden"><div style="height:100%;width:{{ c.pct }};background:{{ c.bar }};border-radius:999px"></div></div></div>
+<div style="display:flex;gap:8px;align-items:center"><button onClick="{{ c.act }}" disabled="{{ c.off }}" style="flex:1;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};padding:12px;border-radius:999px;font-size:13px;letter-spacing:.1em;font-weight:500;cursor:pointer;min-height:46px">{{ c.btn }}</button><sc-if value="{{ c.puedeCancelar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.cancelar }}" style="border:0;background:transparent;font-size:13px;color:#6A665A;text-decoration:underline;cursor:pointer;padding:8px">{{ c.cancelarTxt }}</button></sc-if></div>
+</div>
+</sc-for>
+<sc-if value="{{ agVacio }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;color:#6A665A;padding:8px 0">{{ agVacioTxt }}</p></sc-if>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#6A665A">Si tienes horario fijo y ese día necesitas cambiarlo, cámbialo aquí. Si una clase está llena, entras a la lista de espera y subes sola si se libera un cupo.</p>
+</section>
+
+<sc-if value="{{ pushVer }}" hint-placeholder-val="{{ false }}">
+<section style="background:#F9F8F7;border:1px solid #DCD8CC;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;line-height:1">Avisos</h2><sc-if value="{{ pushOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;letter-spacing:.14em;font-weight:600;color:#4B483F">ACTIVADOS ✓</span></sc-if></div>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#4B483F;text-wrap:pretty">{{ pushTxt }}</p>
+<sc-if value="{{ pushBtnVer }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pushActivar }}" disabled="{{ pushBusy }}" style="align-self:flex-start;border:0;background:#2F2D27;color:#F3F2F2;padding:14px 24px;border-radius:999px;font-size:13px;letter-spacing:.12em;font-weight:500;cursor:pointer;min-height:46px">{{ pushBtn }}</button></sc-if>
+<sc-if value="{{ pushOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pushQuitar }}" disabled="{{ pushBusy }}" style="align-self:flex-start;border:0;background:transparent;font-size:13px;color:#6A665A;text-decoration:underline;cursor:pointer;padding:8px 0">Desactivar avisos</button></sc-if>
+<sc-if value="{{ hayPushErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#9A3B2E">{{ pushErr }}</p></sc-if>
+</section>
+</sc-if>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Rutinas <em>generales</em></h2>
+<sc-if value="{{ gSin }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.55;color:#6A665A;background:#F9F8F7;border:1px dashed #C6C1B2;border-radius:20px;padding:18px">Aún no hay rutinas generales. Cuando el estudio suba una, aparecerá aquí.</p></sc-if>
+<sc-for list="{{ gLista }}" as="g" hint-placeholder-count="0">
+<a href="{{ g.url }}" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F9F8F7;border:1px solid #DCD8CC;border-radius:20px;padding:16px 18px;color:#2F2D27;text-decoration:none"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:17px;font-weight:500">{{ g.nombre }}</span><span style="font-size:13px;color:#6A665A">{{ g.desc }}</span></div><span style="flex:none;font-size:12px;letter-spacing:.14em;font-weight:500">VER →</span></a>
+</sc-for>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Rutina <em>específica</em></h2><span style="font-size:13px;color:#6A665A">{{ rSemana }}</span></div>
+<sc-if value="{{ rSin }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.55;color:#6A665A;background:#F9F8F7;border:1px dashed #C6C1B2;border-radius:20px;padding:18px">{{ rSinTxt }}</p></sc-if>
+<sc-if value="{{ rTiene }}" hint-placeholder-val="{{ false }}">
+<div style="background:#F9F8F7;border:1px solid #DCD8CC;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:20px;font-weight:500">{{ rTitulo }}</span><span style="font-size:13px;color:#6A665A">{{ rCoach }}</span></div><span style="flex:none;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.06em;background:{{ rEstBg }};color:{{ rEstFg }}">{{ rEstado }}</span></div>
+<sc-if value="{{ hayRNota }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.5;background:#E5E1D6;border-radius:14px;padding:12px 14px;white-space:pre-wrap">{{ rNota }}</p></sc-if>
+<sc-for list="{{ rBloques }}" as="b" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid #E9E6DE"><span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:28px;line-height:1">{{ b.nombre }}</span><span style="font-size:16px;line-height:1.65;white-space:pre-wrap">{{ b.texto }}</span></div>
+</sc-for>
+<sc-if value="{{ hayRPdf }}" hint-placeholder-val="{{ false }}"><a href="{{ rPdf }}" target="_blank" rel="noopener" style="display:flex;justify-content:center;align-items:center;gap:8px;background:#2F2D27;color:#F3F2F2;padding:16px;border-radius:999px;font-size:13px;letter-spacing:.14em;font-weight:500">VER MI RUTINA (PDF)</a></sc-if>
+<sc-if value="{{ est }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#6A665A">{{ rPremio }}</span></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;letter-spacing:.18em;font-weight:500;color:#4B483F">CONVERSACIÓN CON TU COACH</span>
+<sc-for list="{{ rMensajes }}" as="m" hint-placeholder-count="0">
+<div style="align-self:{{ m.align }};max-width:85%;background:{{ m.bg }};color:{{ m.fg }};border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;line-height:1.45;white-space:pre-wrap">{{ m.texto }}</span><span style="font-size:11px;opacity:.75">{{ m.meta }}</span></div>
+</sc-for>
+<div style="display:flex;gap:8px;align-items:flex-end"><textarea value="{{ rTexto }}" onInput="{{ onRTexto }}" rows="2" placeholder="Escríbele a tu coach…" style="flex:1;min-width:0;font-family:'Jost',sans-serif;font-size:16px;padding:12px 14px;border:1px solid #C6C1B2;border-radius:14px;background:#F9F8F7;color:#2F2D27;outline:none;resize:vertical"></textarea><button onClick="{{ enviarR }}" disabled="{{ rBusy }}" style="flex:none;border:0;background:#2F2D27;color:#F3F2F2;padding:0 18px;min-height:48px;border-radius:14px;font-size:14px;font-weight:500;cursor:pointer">Enviar</button></div>
+<sc-if value="{{ hayRErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#9A3B2E">{{ rErr }}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ hayRPasadas }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;letter-spacing:.18em;font-weight:500;color:#4B483F">OTRAS SEMANAS</span>
+<sc-for list="{{ rPasadas }}" as="p" hint-placeholder-count="0">
+<button onClick="{{ p.ver }}" style="display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid #DCD8CC;background:transparent;color:#2F2D27;padding:12px 0;cursor:pointer"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:500">{{ p.titulo }}</span><span style="font-size:13px;color:#6A665A">{{ p.semana }}</span></span><span style="font-size:13px;white-space:nowrap">{{ p.est }}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{ mcHay }}" hint-placeholder-val="{{ false }}">
+<section style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Mi <em>progreso</em></h2><span style="border:1px solid #2F2D27;border-radius:999px;padding:4px 11px;font-size:11px;letter-spacing:.12em;font-weight:600">PRIVADO</span></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#4B483F">Tus fotos solo las ves tú y tus coaches. No se publican en ningún lado.</p>
+<sc-if value="{{ mcHayFotos }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><sc-for list="{{ mcFotos }}" as="ph" hint-placeholder-count="0"><div style="position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#E5E1D6"><img src="{{ ph.url }}" onClick="{{ ph.ver }}" alt="Foto de progreso" style="width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in"><span style="position:absolute;left:6px;bottom:6px;background:#2F2D27;color:#F3F2F2;border-radius:999px;padding:2px 8px;font-size:11px">{{ ph.fecha }}</span><button onClick="{{ ph.borrar }}" aria-label="Borrar foto" style="position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:#F3F2F2;color:#9A3B2E;font-size:17px;line-height:1;cursor:pointer">×</button></div></sc-for></div></sc-if>
+<sc-if value="{{ mcSinFotos }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.55;color:#6A665A;background:#F9F8F7;border:1px dashed #C6C1B2;border-radius:20px;padding:18px">Sube una foto hoy y compara en unas semanas.</p></sc-if>
+<label style="position:relative;align-self:flex-start;display:flex;align-items:center;background:#2F2D27;color:#F3F2F2;padding:15px 24px;border-radius:999px;font-size:13px;letter-spacing:.12em;font-weight:500;cursor:pointer">{{ mcSubirTxt }}<input type="file" accept="image/*" onChange="{{ mcSubirProgreso }}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+</section>
+</sc-if>
+
+<sc-if value="{{ visorOn }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ cerrarVisor }}" role="dialog" aria-label="Foto" style="position:fixed;inset:0;z-index:60;background:rgba(20,19,16,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px">
+<img src="{{ visorUrl }}" alt="Foto ampliada" style="max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:12px;display:block">
+<div style="display:flex;gap:10px;align-items:center"><span style="color:#DCD8CC;font-size:14px">{{ visorFecha }}</span><button onClick="{{ cerrarVisor }}" style="border:1px solid #F3F2F2;background:transparent;color:#F3F2F2;border-radius:999px;padding:10px 20px;font-size:12px;letter-spacing:.12em;font-weight:600;cursor:pointer">CERRAR</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ est }}" hint-placeholder-val="{{ false }}">
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Tus <em>beneficios</em></h2>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#4B483F">{{ beneficios }}</p>
+<sc-if value="{{ hayChips }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="2">
+<span style="border:1px solid #A69E85;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500">{{ c }}</span>
+</sc-for>
+</div>
+</sc-if>
+<p style="margin:0;font-size:13px;color:#6A665A">Muestra tu tarjeta al pagar un evento o merch para aplicar tu descuento.</p>
+<a href="{{ urlBeneficios }}" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:#2F2D27;color:#F3F2F2;padding:16px 28px;border-radius:999px;font-size:13px;letter-spacing:.14em;font-weight:500" style-hover="background:#4B483F;color:#F3F2F2">VER MERCH CON MI PRECIO</a>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0 0 4px;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Niveles</h2>
+<sc-for list="{{ niveles }}" as="n" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:16px 18px;border-radius:18px;border:1px solid {{ n.bd }};background:{{ n.bg }}">
+<span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:30px;line-height:1">{{ n.nombre }}</span>
+<span style="font-size:13px;letter-spacing:.1em;font-weight:500;color:#4B483F;justify-self:end">{{ n.desde }}</span>
+<span style="grid-column:1 / -1;font-size:15px;line-height:1.5;color:#4B483F">{{ n.beneficios }}</span>
+</div>
+</sc-for>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0 0 4px;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Cómo <em>ganar</em> estrellas</h2>
+<sc-for list="{{ actividades }}" as="a" hint-placeholder-count="5">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #DCD8CC">
+<span style="font-size:16px">{{ a.nombre }}</span>
+<span style="font-size:16px;font-weight:500;white-space:nowrap">{{ a.txt }}</span>
+</div>
+</sc-for>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0 0 4px;font-family:'Bodoni Moda',serif;font-weight:400;font-size:34px;line-height:1">Historial</h2>
+<sc-if value="{{ sinMovs }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;color:#6A665A">Tu primera estrella llega con tu próxima clase.</p></sc-if>
+<sc-for list="{{ movs }}" as="m" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #DCD8CC;opacity:{{ m.op }}">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+<span style="font-size:16px;text-decoration:{{ m.deco }}">{{ m.titulo }}</span>
+<span style="font-size:13px;color:#6A665A">{{ m.fecha }}</span>
+</div>
+<span style="font-size:17px;font-weight:500;white-space:nowrap;text-decoration:{{ m.deco }}">{{ m.txt }}</span>
+</div>
+</sc-for>
+</section>
+
+
+</sc-if>
+<button onClick="{{ salir }}" style="align-self:center;border:0;background:transparent;color:#6A665A;font-size:13px;letter-spacing:.12em;text-decoration:underline;cursor:pointer;padding:14px 12px">NO SOY {{ primerMay }}</button>
+</div>
+</sc-if>
+
+<footer style="display:flex;justify-content:center;padding:8px 0 4px;color:#4B483F"><a class="by33r by33r--light" href="https://33rec.github.io/?utm_source=core-studio&utm_medium=powered_by&utm_campaign=credit" target="_blank" rel="noopener" referrerpolicy="origin" title="Sitio y sistema hechos por 33r" aria-label="powered by 33r, sitio hecho por 33r"><span>powered by</span> <b>33r</b></a></footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;demo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Modo&quot;},&quot;estrellas&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Modo&quot;},&quot;urlInicio&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;index.html&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;},&quot;supabaseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://jukpaqtriemqvxormrgb.supabase.co&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;},&quot;supabaseKey&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;}}">
+class Component extends DCLogic {
+  state = { estado: 'cargando', data: null, err: '', aCodigo: '', a4: '', aErr: '', aBusy: false, demoAuto: false, rutinas: null, rSel: 0, rTexto: '', rBusy: false, rErr: '', ag: null, agDia: null, agBusy: false, agMsg: '', mc: null, mcEdit: null, mcBusy: false, mcErr: '', mcMsg: '', mcUrls: {} };
+
+  get url() { return String(this.props.supabaseUrl || 'https://jukpaqtriemqvxormrgb.supabase.co').replace(/\/+$/, ''); }
+  get key() { return String(this.props.supabaseKey || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp1a3BhcXRyaWVtcXZ4b3JtcmdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzODY1ODQsImV4cCI6MjEwNTk2MjU4NH0.4PPIVK2HvvgwrGEtNVn7CozqDCldvlFWnK2rpgrOmHE'); }
+  get demo() { return !!this.props.demo || /[?&]demo=1/.test(location.search) || this.state.demoAuto; }
+
+  async _rpc(fn, args) {
+    const res = await fetch(this.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: this.key, Authorization: 'Bearer ' + this.key }, body: JSON.stringify(args || {}) });
+    const j = await res.json().catch(() => null);
+    if (!res.ok) { const e = new Error((j && j.message) || 'Error de conexión'); e.code = j && j.code; throw e; }
+    return j;
+  }
+
+  _instalable() {
+    try {
+      const h = document.head, add = (tag, attrs) => { const sel = tag + Object.keys(attrs).filter(k => k === 'rel' || k === 'name').map(k => '[' + k + '="' + attrs[k] + '"]').join(''); let el = h.querySelector(sel); if (!el) { el = document.createElement(tag); h.appendChild(el); } Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k])); };
+      add('link', { rel: 'manifest', href: 'corecard.webmanifest' });
+      add('link', { rel: 'apple-touch-icon', href: 'corecard-180.png?v=2' });
+      add('link', { rel: 'icon', href: 'corecard-192.png?v=2', type: 'image/png' });
+      add('meta', { name: 'apple-mobile-web-app-title', content: 'CoreCard' });
+      add('meta', { name: 'application-name', content: 'CoreCard' });
+      add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
+      add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
+      add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
+      document.title = 'CoreCard · Core Studio';
+    } catch (e) {}
+  }
+
+  componentDidUpdate() { if (this.state.estado === 'tarjeta' && this.state.data && !this._pushIni) { this._pushIni = true; this._pushInit(); } this._syncNom(); }
+  async _syncNom() {
+    const A = this.state.ag; if (this.demo || !A || !A.length) return;
+    this._nomPed = this._nomPed || {};
+    const ids = A.map(c => c.id).filter(id => !this._nomPed[id]); if (!ids.length) return;
+    ids.forEach(id => { this._nomPed[id] = 1; });
+    try { const m = await this._rpc('cs_clases_nombres', { p_ids: ids }); if (m && Object.keys(m).length) this.setState(st => ({ agNom: Object.assign({}, st.agNom, m) })); } catch (e) {}
+  }
+  get _vapid() { return 'BN2G6y_uNi0f39VEploSOT5OecOtJOQNKp5wf42f2kd6-dAA2J68uSch6fAc7ERiEsWvDv50gpGoN8rGFUBYr_0'; }
+  _pushErrTxt(e) { return /cs_push|function/i.test(e.message || '') ? 'Los avisos aún no están activos en el estudio. Inténtalo más tarde.' : (e.message || 'No se pudo activar.'); }
+  async _pushInit() {
+    try {
+      const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+      if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return this.setState({ push: ios && !app ? 'instalar' : 'no' });
+      if (Notification.permission === 'denied') return this.setState({ push: 'bloqueado' });
+      const reg = await navigator.serviceWorker.register('sw.js');
+      const sub = await reg.pushManager.getSubscription();
+      if (sub && Notification.permission === 'granted') {
+        this.setState({ push: 'on' });
+        if (!this.demo) this._rpc('cs_push_guardar', { p_token: this.state.data.token, p_sub: sub.toJSON() }).catch(() => {});
+      } else this.setState({ push: 'off' });
+    } catch (e) { this.setState({ push: 'no' }); }
+  }
+  async _pushActivar() {
+    this.setState({ pushBusy: true, pushErr: '' });
+    try {
+      const p = await Notification.requestPermission();
+      if (p !== 'granted') { this.setState({ push: p === 'denied' ? 'bloqueado' : 'off', pushBusy: false }); return; }
+      const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+      const b = atob(this._vapid.replace(/-/g, '+').replace(/_/g, '/')), key = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) key[i] = b.charCodeAt(i);
+      const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      if (!this.demo) await this._rpc('cs_push_guardar', { p_token: this.state.data.token, p_sub: sub.toJSON() });
+      this.setState({ push: 'on' });
+    } catch (e) { this.setState({ pushErr: this._pushErrTxt(e) }); }
+    this.setState({ pushBusy: false });
+  }
+  async _pushQuitar() {
+    this.setState({ pushBusy: true, pushErr: '' });
+    try {
+      const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
+      if (sub) { if (!this.demo) await this._rpc('cs_push_quitar', { p_endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); }
+      this.setState({ push: 'off' });
+    } catch (e) { this.setState({ pushErr: e.message || 'No se pudo desactivar.' }); }
+    this.setState({ pushBusy: false });
+  }
+
+  componentWillUnmount() { document.removeEventListener('visibilitychange', this._onVis); clearInterval(this._agT); }
+  async _loadAgenda(t) {
+    t = t || (this.state.data && this.state.data.token); if (!t) return;
+    try { const r = this.demo ? { clases: this._mockAg() } : await this._rpc('cs_agenda', { p_token: t }); if (r) this.setState({ ag: (r.clases || []).map(c => Object.assign({}, c, { ini: new Date(c.inicio) })) }); }
+    catch (e) { if (!this.state.ag) this.setState({ ag: [] }); }
+  }
+  _mockAg() {
+    if (this._ag) return this._ag;
+    const S = [['07', 'reformer', 'Coach 1'], ['09', 'fuerza', 'Coach 3'], ['15', 'reformer', 'Coach 2'], ['17', 'fuerza', 'Coach 4'], ['19', 'reformer', 'Coach 1']], out = [];
+    for (let i = 0; i < 7; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); if (d.getDay() === 0) continue;
+      (d.getDay() === 6 ? S.slice(0, 2) : S).forEach(([h, tipo, coach], k) => ['pro', 'revolution'].forEach((sede, si) => { const ini = new Date(d); ini.setHours(+h); const seed = (d.getDate() * 7 + k * 13 + si * 9) % 16; out.push({ id: si * 1000 + i * 10 + k, sede, tipo, coach, inicio: ini.toISOString(), duracion_min: 60, cupos: 12, ocupados: seed >= 13 ? 12 : seed, en_espera: seed >= 13 ? 2 : 0, mi_reserva: null }); })); }
+    return (this._ag = out);
+  }
+  async _agReservar(c) {
+    if (this.state.agBusy) return;
+    this.setState({ agBusy: true, agMsg: '' });
+    try {
+      let est;
+      if (this.demo) { const x = this._ag.find(y => y.id === c.id); est = x.ocupados >= x.cupos ? 'espera' : 'confirmada'; x.mi_reserva = { id: 'd' + x.id, estado: est }; if (est === 'confirmada') x.ocupados++; else x.en_espera++; }
+      else est = await this._rpc('cs_reservar_t', { p_token: this.state.data.token, p_clase: c.id });
+      this.setState({ agMsg: est === 'espera' ? 'Estás en lista de espera. Subes sola si se libera un cupo.' : 'Listo, tu lugar está reservado en ' + (c.sede === 'revolution' ? 'Matrix Evolution' : 'Matrix Pro') + '.' });
+      await this._loadAgenda();
+    } catch (e) { this.setState({ agMsg: /cs_reservar_t|function/i.test(e.message) ? 'Las reservas desde la tarjeta aún no están activas. Reserva desde la web.' : e.message }); }
+    this.setState({ agBusy: false });
+  }
+  async _agCancelar(c) {
+    const fijo = !!(c.mi_reserva && c.mi_reserva.fijo);
+    if (!window.confirm(fijo ? '¿Liberar tu horario fijo de esta clase? Luego eliges la clase que quieras. Las demás semanas tu horario fijo sigue igual.' : '¿Cancelar esta reserva?')) return;
+    this.setState({ agBusy: true, agMsg: '' });
+    try {
+      if (this.demo) { const x = this._ag.find(y => y.id === c.id); if (x.mi_reserva.estado === 'confirmada') x.ocupados--; else x.en_espera--; x.mi_reserva = null; }
+      else await this._rpc('cs_cancelar_t', { p_token: this.state.data.token, p_reserva: c.mi_reserva.id });
+      this.setState({ agMsg: fijo ? 'Listo, liberaste tu horario de ese día. Elige la clase que quieras.' : 'Reserva cancelada.' });
+      await this._loadAgenda();
+    } catch (e) { this.setState({ agMsg: e.message }); }
+    this.setState({ agBusy: false });
+  }
+
+  async componentDidMount() {
+    this._instalable();
+    this._onVis = () => { if (document.visibilityState === 'visible' && this.state.estado === 'tarjeta') this._loadAgenda(); };
+    document.addEventListener('visibilitychange', this._onVis);
+    this._agT = setInterval(() => { if (this.state.estado === 'tarjeta' && document.visibilityState === 'visible') this._loadAgenda(); }, 60000);
+    let t = null;
+    try { t = new URLSearchParams(location.search).get('t') || localStorage.getItem('cs_token'); } catch (e) {}
+    if (!this.demo) {
+      try { await this._rpc('cs_ping'); }
+      catch (e) { if (e.code === 'PGRST202' || /Could not find the function/i.test(e.message)) this.setState({ demoAuto: true }); }
+    }
+    if (this.demo && !t) t = 'demo';
+    if (!t) return this.setState({ estado: 'acceso' });
+    this._abrir(t);
+  }
+
+  async _abrir(t) {
+    this.setState({ estado: 'cargando', err: '' });
+    try {
+      const d = this.demo ? await this._mock() : await this._rpc('cs_tarjeta', { p_token: t });
+      if (!d) { try { localStorage.removeItem('cs_token'); } catch (e) {} return this.setState({ estado: 'acceso', aErr: 'Ese enlace ya no es válido. Entra con tu código.' }); }
+      try { if (!this.demo) localStorage.setItem('cs_token', t); const u = new URL(location.href); if (u.searchParams.get('t') !== t && !this.demo) { u.searchParams.set('t', t); history.replaceState(null, '', u.href); } } catch (e) {}
+      this.setState({ estado: 'tarjeta', data: d, rSel: 0 });
+      this._loadRutinas(t);
+      this._loadAgenda(t);
+      this._loadMc(t);
+    } catch (e) {
+      this.setState({ estado: 'error', err: /fetch|network|load failed/i.test(e.message) ? 'Sin conexión. Revisa tu internet.' : e.message });
+    }
+  }
+
+  _mockMc() {
+    if (!this._mcD) { const fd = n => { const x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }; this._mcD = { nombre: 'Valentina Ruiz', foto_perfil: null, nacimiento: '1994-03-18', sede: 'Cumbayá', objetivo: 'Postura, Fuerza', lesiones: 'Hernia lumbar L4-L5 · evitar flexión profunda', plan: 'Método Core', plan_vence: fd(5), horario_fijo: 'Lun y Mié 07:00 · Vie 18:00', asistidas_90: 19, faltas_90: 3, pct_asistencia: 86, fotos: [] }; }
+    return Object.assign({}, this._mcD, { fotos: this._mcD.fotos.slice() });
+  }
+  async _loadMc(t) {
+    try { const m = this.demo ? this._mockMc() : await this._rpc('cs_mi_core', { p_token: t }); this.setState({ mc: m || false }); this._firmarMc(m); }
+    catch (e) { this.setState({ mc: false }); }
+  }
+  _stH(extra) { return Object.assign({ apikey: this.key, Authorization: 'Bearer ' + this.key, 'x-cs-token': this.state.data ? this.state.data.token : '' }, extra || {}); }
+  async _firmarMc(m) {
+    if (!m || this.demo) return;
+    const have = this.state.mcUrls || {};
+    const ps = [m.foto_perfil].concat((m.fotos || []).map(x => x.path)).filter(p => p && !/^(data:|https?:)/.test(p) && !have[p]);
+    if (!ps.length) return;
+    try {
+      const res = await fetch(this.url + '/storage/v1/object/sign/mycore', { method: 'POST', headers: this._stH({ 'Content-Type': 'application/json' }), body: JSON.stringify({ expiresIn: 3600, paths: ps }) });
+      const j = await res.json(); const u = Object.assign({}, this.state.mcUrls);
+      (Array.isArray(j) ? j : []).forEach(x => { const su = x.signedURL || x.signedUrl; if (su && x.path) u[x.path] = /^https?:/.test(su) ? su : this.url + '/storage/v1' + su; });
+      this.setState({ mcUrls: u });
+    } catch (e) {}
+  }
+  _comprimir(file) {
+    return new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const k = Math.min(1, 1400 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('No pudimos leer la foto.')), 'image/jpeg', 0.85); }; img.onerror = () => rej(new Error('No pudimos leer la foto.')); img.src = u; });
+  }
+  async _mcSubir(tipo, e) {
+    const file = e.target.files && e.target.files[0]; e.target.value = ''; const d = this.state.data; if (!file || !d || this.state.mcBusy) return;
+    this.setState({ mcBusy: true, mcErr: '', mcMsg: '' });
+    try {
+      const blob = await this._comprimir(file); let m;
+      if (this.demo) { const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); if (tipo === 'perfil') this._mcD.foto_perfil = url; else this._mcD.fotos.unshift({ id: Date.now(), path: url, creado: new Date().toISOString() }); m = this._mockMc(); }
+      else {
+        const path = d.token + '/' + tipo + '/' + Date.now() + '.jpg';
+        const res = await fetch(this.url + '/storage/v1/object/mycore/' + path, { method: 'POST', headers: this._stH({ 'Content-Type': 'image/jpeg' }), body: blob });
+        if (!res.ok) throw new Error('No se pudo subir la foto. Intenta de nuevo.');
+        m = await this._rpc('cs_mi_foto', { p_token: d.token, p_tipo: tipo, p_path: path });
+      }
+      this.setState({ mc: m, mcMsg: tipo === 'perfil' ? 'Foto de perfil actualizada.' : 'Foto guardada en tu progreso.' }); this._firmarMc(m);
+    } catch (er) { this.setState({ mcErr: er.message }); }
+    this.setState({ mcBusy: false });
+  }
+  async _mcGuardar() {
+    const E = this.state.mcEdit, d = this.state.data; if (!E || !d) return;
+    this.setState({ mcBusy: true, mcErr: '', mcMsg: '' });
+    try {
+      let m;
+      if (this.demo) { Object.assign(this._mcD, { nacimiento: E.nac || null, sede: E.sede, objetivo: E.obj.join(', '), lesiones: E.les }); m = this._mockMc(); }
+      else m = await this._rpc('cs_mi_core_guardar', { p_token: d.token, p_nacimiento: E.nac || null, p_sede: E.sede, p_objetivo: E.obj.join(', '), p_lesiones: E.les });
+      this.setState({ mc: m, mcEdit: null, mcMsg: 'Listo, tu perfil está actualizado.' });
+    } catch (er) { this.setState({ mcErr: er.message }); }
+    this.setState({ mcBusy: false });
+  }
+  async _mcBorrar(f) {
+    if (!window.confirm('¿Borrar esta foto?')) return;
+    this.setState({ mcBusy: true, mcErr: '', mcMsg: '' });
+    try {
+      let m;
+      if (this.demo) { this._mcD.fotos = this._mcD.fotos.filter(x => x.id !== f.id); m = this._mockMc(); }
+      else { m = await this._rpc('cs_mi_foto_borrar', { p_token: this.state.data.token, p_id: f.id }); if (m && m.borrada) fetch(this.url + '/storage/v1/object/mycore', { method: 'DELETE', headers: this._stH({ 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: [m.borrada] }) }).catch(() => {}); }
+      this.setState({ mc: m });
+    } catch (er) { this.setState({ mcErr: er.message }); }
+    this.setState({ mcBusy: false });
+  }
+
+  async _loadRutinas(t) {
+    try { const r = this.demo ? this._mockRut() : await this._rpc('cs_mis_rutinas', { p_token: t }); this.setState({ rutinas: r || [] }); }
+    catch (e) { this.setState({ rutinas: [] }); }
+    try { const g = this.demo ? [{ id: 2, nombre: 'Core en casa · Básico', descripcion: '20–25 min, sin equipo', pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' }, { id: 1, nombre: 'Movilidad y postura', descripcion: '', pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' }] : await this._rpc('cs_rutinas_generales', { p_token: t }); this.setState({ generales: g || [] }); }
+    catch (e) { this.setState({ generales: [] }); }
+  }
+  enviarR = async () => {
+    const txt = this.state.rTexto.trim(), R = (this.state.rutinas || [])[this.state.rSel || 0];
+    if (!txt || !R || this.state.rBusy) return;
+    this.setState({ rBusy: true, rErr: '' });
+    try {
+      let r;
+      if (this.demo) { R.mensajes = R.mensajes.concat({ id: Date.now(), autor: 'alumna', nombre: 'Tú', texto: txt, creado: new Date().toISOString() }); r = this.state.rutinas.slice(); }
+      else r = await this._rpc('cs_rutina_comentar', { p_token: this.state.data.token, p_rutina: R.id, p_texto: txt });
+      this.setState({ rutinas: r, rTexto: '' });
+    } catch (e) { this.setState({ rErr: e.message }); }
+    this.setState({ rBusy: false });
+  };
+  _mockRut() {
+    if (this._mr) return this._mr;
+    const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const k = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    const p = new Date(d); p.setDate(p.getDate() - 7);
+    this._mr = [
+      { id: 11, semana: k(d), titulo: 'Core en casa · Básico', estado: 'asignada', coach: 'Coach 2', nota: 'Haz A y B dos veces cada una esta semana, en días sin clase.',
+        pdf: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf', bloquesViejos: [{ nombre: 'Rutina A', texto: 'Dead bug 3×10\nPuente de glúteo 3×15\nPlancha 3×30 s' }, { nombre: 'Rutina B', texto: 'Sentadilla 3×15\nZancada alterna 3×10 por lado\nBird dog 3×10' }],
+        mensajes: [{ id: 1, autor: 'alumna', nombre: 'Valentina', texto: '¿La plancha puede ser con rodillas apoyadas?', creado: new Date(Date.now() - 864e5).toISOString() }, { id: 2, autor: 'coach', nombre: 'Coach 2', texto: 'Sí, empieza con rodillas y en la semana 2 la haces completa.', creado: new Date(Date.now() - 6e7).toISOString() }] },
+      { id: 10, semana: k(p), titulo: 'Movilidad y postura', estado: 'cumplida', coach: 'Coach 2', nota: '', bloques: [{ nombre: 'Rutina A', texto: 'Cat-cow 2×10\nRotación torácica 2×8 por lado' }], mensajes: [] }
+    ];
+    return this._mr;
+  }
+
+  acceder = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const c = this.state.aCodigo.trim(), q = this.state.a4.replace(/\D/g, '');
+    if (c.length < 4 || q.length !== 4) return this.setState({ aErr: 'Escribe tu código y los 4 números.' });
+    this.setState({ aBusy: true, aErr: '' });
+    try {
+      const r = this.demo ? { token: 'demo' } : await this._rpc('cs_acceder', { p_codigo: c, p_ultimos4: q });
+      this.setState({ aBusy: false });
+      this._abrir(r.token);
+    } catch (err) { this.setState({ aBusy: false, aErr: err.message }); }
+  };
+
+  salir = () => {
+    try { localStorage.removeItem('cs_token'); const u = new URL(location.href); u.searchParams.delete('t'); history.replaceState(null, '', u.href); } catch (e) {}
+    this.setState({ estado: 'acceso', data: null, aCodigo: '', a4: '' });
+  };
+
+  reintentar = () => { let t = null; try { t = new URLSearchParams(location.search).get('t') || localStorage.getItem('cs_token'); } catch (e) {} if (this.demo) t = 'demo'; t ? this._abrir(t) : this.setState({ estado: 'acceso' }); };
+
+  _qr(text) {
+    if (!text || !window.qrcode) return '';
+    if (this._qrC && this._qrC.k === text) return this._qrC.v;
+    try { const q = window.qrcode(0, 'M'); q.addData(text); q.make(); const v = q.createDataURL(8, 2); this._qrC = { k: text, v }; return v; } catch (e) { return ''; }
+  }
+
+  _mock() {
+    const N = [
+      { nombre: 'Core', desde: 0, desc_eventos: 0, desc_merch: 0, prioridad_merch: false, beneficios: 'Acumulas estrellas desde tu primera clase.' },
+      { nombre: 'Glow', desde: 30, desc_eventos: 10, desc_merch: 10, prioridad_merch: false, beneficios: '10% en eventos pagos y 10% en merch.' },
+      { nombre: 'Icon', desde: 100, desc_eventos: 20, desc_merch: 15, prioridad_merch: true, beneficios: '20% en eventos pagos, 15% en merch y prioridad en lanzamientos de merch.' }
+    ];
+    const d = (n) => new Date(Date.now() - n * 864e5).toISOString();
+    return new Promise(r => setTimeout(() => r({
+      nombre: 'Valentina Ruiz', codigo: 'CS-7K3Q9', token: '00000000-0000-4000-8000-000000000001', estrellas: 42,
+      nivel: { actual: N[1], siguiente: N[2] }, niveles: N,
+      actividades: [{ clave: 'clase', nombre: 'Clase', estrellas: 1 }, { clave: 'evento', nombre: 'Evento / aire libre', estrellas: 3 }, { clave: 'amiga', nombre: 'Trajo una amiga', estrellas: 5 }, { clave: 'merch', nombre: 'Compra de merch', estrellas: 1, por_monto: 5 }, { clave: 'renueva', nombre: 'Renovó a tiempo', estrellas: 3 }],
+      movimientos: [
+        { id: 5, actividad: 'clase', titulo: 'Clase', estrellas: 1, creado: d(0) },
+        { id: 4, actividad: 'merch', titulo: 'Compra de merch', estrellas: 5, monto: 28, creado: d(2) },
+        { id: 3, actividad: 'evento', titulo: 'Evento / aire libre', estrellas: 3, creado: d(6) },
+        { id: 2, actividad: 'amiga', titulo: 'Trajo una amiga', estrellas: 5, creado: d(12) }
+      ]
+    }), 350));
+  }
+
+  renderVals() {
+    const s = this.state, d = s.data;
+    const primer = d ? (String(d.nombre).trim().split(/\s+/)[0] || '') : '';
+    const act = d && d.nivel && d.nivel.actual, sig = d && d.nivel && d.nivel.siguiente;
+    const est = d ? Number(d.estrellas) || 0 : 0;
+    let pct = '0%', faltan = '';
+    if (sig && act) {
+      const p = Math.max(0, Math.min(1, (est - act.desde) / (sig.desde - act.desde)));
+      pct = Math.round(p * 100) + '%';
+      const f = sig.desde - est;
+      faltan = 'Te ' + (f === 1 ? 'falta 1 estrella' : 'faltan ' + f + ' estrellas') + ' para ' + sig.nombre;
+    }
+    const chips = [];
+    if (act) {
+      if (act.desc_eventos) chips.push(act.desc_eventos + '% en eventos');
+      if (act.desc_merch) chips.push(act.desc_merch + '% en merch');
+      if (act.prioridad_merch) chips.push('Prioridad en merch');
+    }
+    let base = '';
+    try { base = location.href.split('?')[0].split('#')[0]; } catch (e) {}
+    const qr = d && d.token ? this._qr(base + '?t=' + d.token) : '';
+    const fecha = (iso) => { try { return new Date(iso).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+    const movs = d ? (d.movimientos || []).map(m => {
+      const an = !!m.anulado || m.actividad === 'anulacion';
+      return { titulo: m.titulo + (m.monto ? ' · $' + Number(m.monto).toFixed(2) : ''), fecha: fecha(m.creado), txt: (m.estrellas > 0 ? '+' : '−') + Math.abs(m.estrellas) + ' ★', op: an ? 0.5 : 1, deco: m.anulado ? 'line-through' : 'none' };
+    }) : [];
+    const SEDES = { pro: 'Matrix Pro', revolution: 'Matrix Evolution' }, agSede = s.agSede || (s.mc && /evol|revol/i.test(s.mc.sede || '') ? 'revolution' : 'pro'), AGT = s.ag || [];
+    const agMod = s.agMod || (() => { try { return localStorage.getItem('cs_mod'); } catch (e) { return null; } })() || 'pilates', NOM = s.agNom || {};
+    const AG = AGT.filter(c => (c.sede || 'pro') === agSede && (c.tipo === 'gimnasio') === (agMod === 'gym')), ahora = Date.now(), TIP = { booty_burn: 'Booty Burn', upper_core: 'Upper + Core', cuadricep_gluteo: 'Cuádricep Glúteo Sculpt', booty_360: 'Booty 360', gimnasio: 'Gym Full Body', pilates: 'Pilates Full Body', reformer: 'Reformer', fuerza: 'Fuerza', aire_libre: 'Aire libre', evento: 'Evento' };
+    const dk = x => x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate();
+    const hm = x => String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0');
+    const DW = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const agD = []; AG.forEach(c => { const k = dk(c.ini); if (!agD.find(x => x.k === k)) agD.push({ k, d: c.ini }); });
+    const prox = AG.find(c => c.ini > ahora);
+    const agSel = s.agDia && agD.find(x => x.k === s.agDia) ? s.agDia : prox ? dk(prox.ini) : (agD[0] && agD[0].k);
+    const hoyK = dk(new Date()), manK = (() => { const x = new Date(); x.setDate(x.getDate() + 1); return dk(x); })();
+    const agVals = {
+      agRecargar: () => { this.setState({ agMsg: '' }); this._loadAgenda(); },
+      agDias: agD.map(x => { const on = x.k === agSel; return { dow: x.k === hoyK ? 'Hoy' : x.k === manK ? 'Mañ' : DW[x.d.getDay()], num: x.d.getDate(), bg: on ? '#2F2D27' : '#F9F8F7', fg: on ? '#F3F2F2' : '#2F2D27', bd: on ? '#2F2D27' : '#DCD8CC', pick: () => this.setState({ agDia: x.k, agMsg: '' }) }; }),
+      agLista: AG.filter(c => dk(c.ini) === agSel).map(c => { const r = c.mi_reserva, libres = Math.max(c.cupos - c.ocupados, 0), pas = c.ini <= ahora;
+        const b = pas ? ['CERRADA', 'transparent', '#8A836D', '#DCD8CC'] : r && r.estado === 'asistio' ? ['ASISTISTE ✓', '#E5E1D6', '#2F2D27', '#E5E1D6'] : r && r.estado === 'confirmada' && r.fijo ? ['TU HORARIO FIJO ✓', '#E5E1D6', '#2F2D27', '#E5E1D6'] : r && r.estado === 'confirmada' ? ['RESERVADA ✓', '#E5E1D6', '#2F2D27', '#E5E1D6'] : r ? ['EN LISTA DE ESPERA', '#E5E1D6', '#2F2D27', '#C6C1B2'] : libres > 0 ? ['RESERVAR', '#2F2D27', '#F3F2F2', '#2F2D27'] : ['UNIRME A LA ESPERA', 'transparent', '#2F2D27', '#2F2D27'];
+        return { hora: hm(c.ini), tipo: NOM[c.id] || TIP[c.tipo] || c.tipo, coach: c.coach || '', sede: SEDES[c.sede || 'pro'].toUpperCase(), op: pas ? .55 : 1,
+          cupos: pas ? 'Clase cerrada' : libres === 0 ? 'Llena · ' + c.en_espera + ' en espera' : libres <= 3 ? '¡Quedan ' + libres + ' cupos!' : libres + ' de ' + c.cupos + ' cupos libres',
+          pct: Math.min(100, Math.round(c.ocupados / c.cupos * 100)) + '%', bar: libres <= 3 ? '#2F2D27' : '#A69E85',
+          btn: b[0], bg: b[1], fg: b[2], bd: b[3], off: pas || !!r || s.agBusy, act: () => this._agReservar(c),
+          puedeCancelar: !pas && !!r && r.estado !== 'asistio', cancelarTxt: r && r.fijo ? 'Cambiar' : 'Cancelar', cancelar: () => this._agCancelar(c) }; }),
+      agVacio: !AG.filter(c => dk(c.ini) === agSel).length, agVacioTxt: s.ag ? (agMod === 'gym' ? 'No hay horarios de gym en esta sede.' : 'No hay clases de pilates en esta sede.') : 'Cargando horarios…',
+      agMods: [['pilates', 'Pilates'], ['gym', 'Gym']].map(([k, l]) => ({ label: l, bg: k === agMod ? '#2F2D27' : 'transparent', fg: k === agMod ? '#F3F2F2' : '#2F2D27', pick: () => { try { localStorage.setItem('cs_mod', k); } catch (e) {} this.setState({ agMod: k, agDia: null }); } })),
+      agSedes: Object.keys(SEDES).map(k => ({ label: SEDES[k], bg: k === agSede ? '#2F2D27' : 'transparent', fg: k === agSede ? '#F3F2F2' : '#2F2D27', pick: () => this.setState({ agSede: k, agDia: null }) })),
+      agProx: AGT.filter(c => c.mi_reserva && c.mi_reserva.estado !== 'asistio' && c.ini > ahora).map(c => ({ txt: (dk(c.ini) === hoyK ? 'Hoy' : dk(c.ini) === manK ? 'Mañana' : DW[c.ini.getDay()] + ' ' + c.ini.getDate()) + ' · ' + hm(c.ini) + ' · ' + (NOM[c.id] || TIP[c.tipo] || c.tipo) + ' · ' + SEDES[c.sede || 'pro'] + (c.mi_reserva.estado === 'espera' ? ' · espera' : '') })),
+      hayAgMsg: !!s.agMsg, agMsg: s.agMsg,
+    };
+    agVals.hayAgProx = agVals.agProx.length > 0;
+    const RU = s.rutinas, RC = RU && RU[s.rSel || 0];
+    const semTxt = iso => { try { const a = new Date(iso + 'T00:00:00'), b = new Date(a); b.setDate(b.getDate() + 6); return 'Semana del ' + a.getDate() + ' al ' + b.toLocaleDateString('es-EC', { day: 'numeric', month: 'short' }); } catch (e) { return ''; } };
+    const cuando = iso => new Date(iso).toLocaleDateString('es-EC', { day: 'numeric', month: 'short' }) + ' ' + new Date(iso).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const M = s.mc || null, ME = s.mcEdit, MU = s.mcUrls || {};
+    const urlMc = p => !p ? '' : /^(data:|https?:)/.test(p) ? p : MU[p] || '';
+    const fLarga = x => x ? new Date(x + 'T00:00:00').toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    const edad = x => { const b = new Date(x + 'T00:00:00'), n = new Date(); let y = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) y--; return y; };
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const dV = M && M.plan_vence ? Math.round((new Date(M.plan_vence + 'T00:00:00') - t0) / 864e5) : null;
+    const OBJ = ['Tonificar', 'Postura', 'Fuerza', 'Flexibilidad', 'Bajar de peso', 'Rehabilitación', 'Embarazo / postparto'];
+    const objs = M && M.objetivo ? M.objetivo.split(',').map(x => x.trim()).filter(Boolean) : [];
+    const setME = k => e => { const val = e.target.value; this.setState(st => ({ mcEdit: Object.assign({}, st.mcEdit, { [k]: val }) })); };
+    const mcVals = {
+      mcHay: !!M, mcVer: !ME, mcEditando: !!ME,
+      mcNombre: M ? M.nombre : '', mcIniciales: M ? String(M.nombre || '').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() : '',
+      mcAvatar: M ? urlMc(M.foto_perfil) : '', mcHayAvatar: !!(M && urlMc(M.foto_perfil)), mcSinAvatar: !(M && urlMc(M.foto_perfil)),
+      mcAvatarTxt: s.mcBusy ? 'Guardando…' : M && M.foto_perfil ? 'Toca tu foto para cambiarla' : 'Toca el círculo para poner tu foto',
+      mcSubirAvatar: e => this._mcSubir('perfil', e), mcSubirProgreso: e => this._mcSubir('progreso', e),
+      mcDatos: M ? [
+        { k: 'EDAD', v: M.nacimiento ? edad(M.nacimiento) + ' años' : 'Sin dato', c: '#2F2D27', col: 'auto' },
+        { k: 'NACIMIENTO', v: M.nacimiento ? fLarga(M.nacimiento) : 'Sin dato', c: '#2F2D27', col: 'auto' },
+        { k: 'SEDE', v: M.sede || 'Sin definir', c: '#2F2D27', col: 'auto' },
+        { k: 'PLAN', v: M.plan || 'Sin plan', c: '#2F2D27', col: 'auto' },
+        { k: 'TU PLAN VENCE', v: M.plan_vence ? fLarga(M.plan_vence) + (dV < 0 ? '\nVencido · renueva en recepción' : dV === 0 ? '\nVence hoy' : dV <= 7 ? '\nEn ' + dV + (dV === 1 ? ' día' : ' días') : '') : 'Pregunta en recepción', c: dV !== null && dV <= 7 ? '#9A3B2E' : '#2F2D27', col: '1 / -1' },
+        { k: 'MI HORARIO FIJO', v: M.horario_fijo || 'Sin horario fijo', c: '#2F2D27', col: '1 / -1' }
+      ] : [],
+      mcObjs: objs, mcHayObj: objs.length > 0, mcSinObj: !!M && !objs.length,
+      mcLes: M && M.lesiones ? M.lesiones : 'Nada registrado. Si tienes alguna lesión o condición, cuéntanos en Editar.',
+      mcAbrirEdit: () => this.setState({ mcMsg: '', mcErr: '', mcEdit: { nac: M.nacimiento || '', sede: M.sede || '', obj: objs.slice(), les: M.lesiones || '' } }),
+      mcCancelar: () => this.setState({ mcEdit: null, mcErr: '' }), mcGuardar: () => this._mcGuardar(), mcBusy: s.mcBusy, mcGuardarTxt: s.mcBusy ? 'GUARDANDO…' : 'GUARDAR',
+      meNac: ME ? ME.nac : '', meSede: ME ? ME.sede : '', meLes: ME ? ME.les : '', onMeNac: setME('nac'), onMeSede: setME('sede'), onMeLes: setME('les'),
+      meObjs: OBJ.map(o => { const on = !!ME && ME.obj.includes(o); return { label: o, bg: on ? '#2F2D27' : '#F9F8F7', fg: on ? '#F3F2F2' : '#2F2D27', bd: on ? '#2F2D27' : '#C6C1B2', pick: () => this.setState(st => ({ mcEdit: Object.assign({}, st.mcEdit, { obj: on ? st.mcEdit.obj.filter(x => x !== o) : st.mcEdit.obj.concat(o) }) })) }; }),
+      mcPct: M && M.pct_asistencia != null ? M.pct_asistencia + '%' : '—', mcPctW: (M && M.pct_asistencia ? M.pct_asistencia : 0) + '%',
+      mcPctTxt: M && (M.asistidas_90 || M.faltas_90) ? 'Asististe a ' + M.asistidas_90 + ' de ' + (M.asistidas_90 + M.faltas_90) + ' clases reservadas' : 'Reserva tu primera clase para empezar a medir',
+      mcFotos: M ? (M.fotos || []).map(f => { const fecha = new Date(f.creado).toLocaleDateString('es-EC', { day: 'numeric', month: 'short' }); return { url: urlMc(f.path), fecha, borrar: () => this._mcBorrar(f), ver: () => this.setState({ visor: { url: urlMc(f.path), fecha } }) }; }) : [],
+      mcDias: String((M && M.asis_dias) || 90),
+      est: this.props.estrellas ?? false, noEst: !(this.props.estrellas ?? false),
+      visorOn: !!s.visor, visorUrl: s.visor ? s.visor.url : '', visorFecha: s.visor ? s.visor.fecha : '', cerrarVisor: () => this.setState({ visor: null }),
+      mcHayFotos: !!(M && (M.fotos || []).length), mcSinFotos: !!M && !(M.fotos || []).length,
+      mcSubirTxt: s.mcBusy ? 'SUBIENDO…' : '+ SUBIR FOTO DE PROGRESO',
+      hayMcMsg: !!s.mcMsg, mcMsg: s.mcMsg, hayMcErr: !!s.mcErr, mcErr: s.mcErr,
+    };
+    const PU = s.push;
+    return {
+      pushBanner: ['off', 'instalar', 'bloqueado'].includes(PU) && !s.pushCerrado,
+      pushCerrar: () => this.setState({ pushCerrado: true }),
+      pushVer: !!PU && PU !== 'no', pushOn: PU === 'on', pushBtnVer: PU === 'off', pushBusy: !!s.pushBusy,
+      pushBtn: s.pushBusy ? 'ACTIVANDO…' : 'ACTIVAR AVISOS',
+      pushTxt: PU === 'on' ? 'Te avisamos el sábado cuando se abren los cupos de la semana y la noche anterior a cada clase.'
+        : PU === 'instalar' ? 'Para recibir avisos en iPhone, primero agrega la Core Card a tu pantalla de inicio: toca Compartir y luego «Agregar a inicio». Ábrela desde ese ícono y activa los avisos aquí.'
+        : PU === 'bloqueado' ? 'Tienes los avisos bloqueados. Actívalos en Ajustes › Notificaciones › CoreCard y vuelve a abrir tu tarjeta.'
+        : 'Te avisamos la noche anterior a tu clase y el sábado cuando se abren los cupos de la semana.',
+      hayPushErr: !!s.pushErr, pushErr: s.pushErr || '',
+      pushActivar: () => this._pushActivar(), pushQuitar: () => this._pushQuitar(),
+      ...agVals,
+      ...mcVals,
+      rSemana: RC ? semTxt(RC.semana) : '', rSin: !!RU && !RU.length, rSinTxt: 'Aquí aparecerá la rutina que tu coach te mande solo a ti.',
+      gSin: !!s.generales && !s.generales.length,
+      gLista: (s.generales || []).map(g => ({ nombre: g.nombre, desc: g.descripcion || (/\.pdf$/i.test(g.pdf) ? 'PDF' : 'Imagen'), url: /^(https?:|data:|blob:)/.test(g.pdf) ? g.pdf : this.url + '/storage/v1/object/public/rutinas/' + g.pdf })),
+      rTiene: !!RC, rTitulo: RC ? RC.titulo : '', rCoach: RC && RC.coach ? 'Con ' + RC.coach : '',
+      rEstado: RC && RC.estado === 'cumplida' ? 'CUMPLIDA · +2 ★' : 'EN CURSO', rEstBg: RC && RC.estado === 'cumplida' ? '#2F2D27' : '#E5E1D6', rEstFg: RC && RC.estado === 'cumplida' ? '#F3F2F2' : '#2F2D27',
+      hayRNota: !!(RC && RC.nota), rNota: RC ? RC.nota || '' : '',
+      rBloques: RC ? (RC.bloques || []).map(b => ({ nombre: b.nombre || '', texto: b.texto || '' })) : [],
+      hayRPdf: !!(RC && RC.pdf), rPdf: RC && RC.pdf ? (/^(https?:|data:|blob:)/.test(RC.pdf) ? RC.pdf : this.url + '/storage/v1/object/public/rutinas/' + RC.pdf) : '',
+      rPremio: RC && RC.estado === 'cumplida' ? 'Tu coach confirmó esta semana. Sumaste +2 ★.' : 'Cuando tu coach confirme que la cumpliste, sumas +2 ★.',
+      rMensajes: RC ? (RC.mensajes || []).map(m => { const yo = m.autor === 'alumna'; return { texto: m.texto, meta: (yo ? 'Tú' : (m.nombre || 'Coach')) + ' · ' + cuando(m.creado), align: yo ? 'flex-end' : 'flex-start', bg: yo ? '#2F2D27' : '#E5E1D6', fg: yo ? '#F3F2F2' : '#2F2D27' }; }) : [],
+      rTexto: s.rTexto, onRTexto: e => this.setState({ rTexto: e.target.value, rErr: '' }), enviarR: this.enviarR, rBusy: s.rBusy, hayRErr: !!s.rErr, rErr: s.rErr,
+      hayRPasadas: !!RU && RU.length > 1, rPasadas: (RU || []).map((r, i) => ({ i, titulo: r.titulo, semana: semTxt(r.semana), est: r.estado === 'cumplida' ? 'Cumplida ✓' : 'En curso', ver: () => this.setState({ rSel: i, rTexto: '', rErr: '' }) })).filter(x => x.i !== (s.rSel || 0)),
+      volver: () => { location.href = this.props.urlInicio || 'Core%20Studio%20%C2%B7%20Landing%20v3.dc.html'; },
+      demo: this.demo, inicio: this.props.urlInicio || 'Core%20Studio%20%C2%B7%20Landing%20v3.dc.html', urlBeneficios: this.props.urlBeneficios || 'Core%20Studio%20%C2%B7%20Beneficios.dc.html',
+      vCargando: s.estado === 'cargando', vAcceso: s.estado === 'acceso', vError: s.estado === 'error', vTarjeta: s.estado === 'tarjeta' && !!d,
+      aCodigo: s.aCodigo, a4: s.a4, aErr: s.aErr, hasAErr: !!s.aErr, aBusy: s.aBusy, aBtn: s.aBusy ? 'Abriendo…' : 'Abrir mi tarjeta',
+      onCodigo: e => this.setState({ aCodigo: e.target.value.toUpperCase(), aErr: '' }),
+      on4: e => this.setState({ a4: e.target.value.replace(/\D/g, '').slice(0, 4), aErr: '' }),
+      acceder: this.acceder, salir: this.salir, reintentar: this.reintentar, err: s.err,
+      primer, primerMay: primer.toUpperCase(), codigo: d ? d.codigo : '',
+      nivel: act ? act.nombre : '', estrellas: String(est),
+      haySig: !!sig, esMax: !!d && !sig, pct, faltan,
+      qr, hayQr: !!qr,
+      beneficios: act ? act.beneficios : '', chips, hayChips: chips.length > 0,
+      niveles: d ? (d.niveles || []).map(n => { const on = act && n.nombre === act.nombre; return { nombre: n.nombre, desde: n.desde === 0 ? 'DESDE TU 1ª CLASE' : 'DESDE ' + n.desde + ' ★', beneficios: n.beneficios, bg: on ? '#E5E1D6' : 'transparent', bd: on ? '#A69E85' : '#DCD8CC' }; }) : [],
+      actividades: d ? (d.actividades || []).map(a => ({ nombre: a.nombre, txt: a.por_monto ? '+' + a.estrellas + ' ★ por cada $' + Number(a.por_monto) : '+' + a.estrellas + ' ★' })) : [],
+      movs, sinMovs: !!d && movs.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

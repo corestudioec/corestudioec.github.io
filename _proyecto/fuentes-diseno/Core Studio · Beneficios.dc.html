@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F2F2">
+<title>Core Studio · Beneficios &amp; Merch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2F2;color:#2F2D27;font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:#2F2D27;text-decoration:none}
+a:hover{color:#7D765F}
+*{box-sizing:border-box}
+button{font-family:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid #7D765F;outline-offset:2px}
+:root{--by33r-color:#8C7A3E}
+.by33r{--n:var(--by33r-color,currentColor);display:inline-flex;gap:.45em;align-items:baseline;font:500 11px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:lowercase;color:inherit;text-decoration:none}
+.by33r span{opacity:.62;transition:opacity .2s}
+.by33r b{font-weight:800;font-size:1.3em;letter-spacing:.05em;color:transparent;-webkit-text-stroke:.7px var(--n);text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n);animation:by33r-glow 3.2s ease-in-out infinite}
+@supports not (-webkit-text-stroke:1px #000){.by33r b{color:var(--n)}}
+.by33r:hover span,.by33r:focus-visible span{opacity:1}
+.by33r:focus-visible{outline:2px solid var(--n);outline-offset:4px;border-radius:3px}
+@keyframes by33r-glow{0%,100%{text-shadow:0 0 3px var(--n),0 0 8px var(--n),0 0 16px var(--n)}50%{text-shadow:0 0 4px var(--n),0 0 11px var(--n),0 0 22px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r b{animation:none}}
+.by33r--light b{-webkit-text-stroke:.8px var(--n);text-shadow:0 0 2px var(--n),0 0 6px var(--n);animation:by33r-glow-l 3.2s ease-in-out infinite}
+@keyframes by33r-glow-l{0%,100%{text-shadow:0 0 2px var(--n),0 0 5px var(--n)}50%{text-shadow:0 0 3px var(--n),0 0 8px var(--n)}}
+@media (prefers-reduced-motion:reduce){.by33r--light b{animation:none}}
+</style>
+<meta name="author" content="33r">
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#E5E1D6"></rect><text x="50" y="64" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#2F2D27" text-anchor="middle">★</text></svg></template>
+
+<div style="min-height:100vh;background:#F3F2F2">
+<header style="position:sticky;top:0;z-index:10;background:#F3F2F2;padding:14px clamp(16px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:1px solid #DCD8CC">
+<button onClick="{{ volver }}" aria-label="Volver al inicio" style="width:44px;height:44px;display:grid;place-items:center;border:1px solid #C6C1B2;background:transparent;color:#2F2D27;border-radius:50%;font-size:18px;line-height:1;padding:0" style-hover="background:#E5E1D6">←</button>
+<a href="{{ inicio }}" aria-label="Core Studio" style="justify-self:center;display:block;line-height:0"><img src="core/logo/wordmark-negro.png" alt="Core Studio" style="display:block;height:34px;width:auto"></a>
+<a href="{{ urlEstrellas }}" aria-label="Mi tarjeta" style="height:44px;display:flex;align-items:center;gap:8px;border:1px solid #A69E85;padding:0 14px;border-radius:999px;font-size:12px;letter-spacing:.12em;font-weight:500;white-space:nowrap" style-hover="background:#E5E1D6;color:#2F2D27"><span>★</span>{{ tarjetaTxt }}</a>
+</header>
+<sc-if value="{{ demo }}" hint-placeholder-val="{{ false }}"><div style="background:#E5E1D6;text-align:center;padding:7px 12px;font-size:11px;letter-spacing:.16em;font-weight:600;color:#4B483F">MODO DEMO · DATOS DE PRUEBA</div></sc-if>
+
+<main style="max-width:1200px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,3vw,32px) 96px;display:flex;flex-direction:column;gap:clamp(40px,6vw,72px)">
+
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:end">
+<div style="display:flex;flex-direction:column;gap:18px">
+<span style="font-size:13px;letter-spacing:.22em;font-weight:500;color:#6A665A">SOLO PARA SOCIAS</span>
+<h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(60px,8vw,112px);line-height:.9;letter-spacing:-.02em">Beneficios &amp; <em>merch</em></h1>
+<p style="margin:0;font-size:18px;line-height:1.6;max-width:520px;text-wrap:pretty">Tu nivel de estrellas te da precios especiales en merch y eventos pagos. Elige lo que te gusta, pídelo por WhatsApp y retíralo en recepción.</p>
+</div>
+
+<sc-if value="{{ conSocia }}" hint-placeholder-val="{{ false }}">
+<div style="background:#2F2D27;color:#F3F2F2;border-radius:28px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+<span style="font-size:16px">Hola, {{ primer }}</span>
+<span style="font-size:15px;color:#DCD8CC">{{ estrellas }} ★</span>
+</div>
+<span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:64px;line-height:.9">{{ nivel }}</span>
+<span style="font-size:16px;line-height:1.5;color:#DCD8CC">{{ resumen }}</span>
+<sc-if value="{{ haySig }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#C6C1B2">{{ faltan }}</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ sinSocia }}" hint-placeholder-val="{{ true }}">
+<div style="background:#E5E1D6;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Bodoni Moda',serif;font-size:36px;line-height:1">Mira <em>tus</em> precios</span>
+<span style="font-size:16px;line-height:1.5;color:#4B483F">Abre tu tarjeta de estrellas y aquí verás los precios con el descuento de tu nivel.</span>
+<a href="{{ urlEstrellas }}" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:#2F2D27;color:#F3F2F2;padding:16px 28px;border-radius:999px;font-size:13px;letter-spacing:.14em;font-weight:500" style-hover="background:#4B483F;color:#F3F2F2"><span style="color:#CFC8B3">★</span>ABRIR MI TARJETA</a>
+</div>
+</sc-if>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1">Tus <em>beneficios</em> por nivel</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px">
+<sc-for list="{{ niveles }}" as="n" hint-placeholder-count="3">
+<div style="background:{{ n.bg }};color:{{ n.fg }};border:1px solid {{ n.bd }};border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<span style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:48px;line-height:.9">{{ n.nombre }}</span>
+<span style="font-size:12px;letter-spacing:.14em;font-weight:500">{{ n.desde }}</span>
+</div>
+<span style="font-size:15px;line-height:1.5">{{ n.beneficios }}</span>
+<sc-if value="{{ n.tuyo }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:11px;letter-spacing:.16em;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:4px 10px">TU NIVEL</span></sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:14px;color:#6A665A">En eventos pagos, el descuento de tu nivel se aplica al reservar: muestra tu QR en recepción o menciona tu código por WhatsApp.</p>
+</section>
+
+<section id="merch" style="display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1">Merch <em>Core</em></h2>
+<span style="font-size:15px;color:#4B483F">{{ merchNota }}</span>
+</div>
+<sc-if value="{{ cargando }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:16px;color:#6A665A">Cargando catálogo…</p></sc-if>
+<sc-if value="{{ vacio }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:16px;color:#6A665A">Muy pronto: estamos preparando la nueva colección.</p></sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px">
+<sc-for list="{{ merch }}" as="p" hint-placeholder-count="4">
+<article style="display:flex;flex-direction:column;background:#F9F8F7;border:1px solid #DCD8CC;border-radius:24px;overflow:hidden">
+<div style="position:relative;aspect-ratio:4 / 5;background:#E5E1D6;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{ p.hayFoto }}" hint-placeholder-val="{{ false }}"><img src="{{ p.foto }}" alt="{{ p.nombre }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+<sc-if value="{{ p.sinFoto }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;letter-spacing:.14em;color:#8A836D">FOTO DEL PRODUCTO</span></sc-if>
+<sc-if value="{{ p.soloIcon }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;left:14px;background:#2F2D27;color:#F3F2F2;font-size:11px;letter-spacing:.16em;font-weight:600;border-radius:999px;padding:6px 12px">PREVENTA ICON</span></sc-if>
+</div>
+<div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:19px;font-weight:500">{{ p.nombre }}</span>
+<sc-if value="{{ p.hayDesc }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.45;color:#6A665A">{{ p.descripcion }}</span></sc-if>
+</div>
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+<span style="font-size:26px;font-weight:600">{{ p.precioTxt }}</span>
+<sc-if value="{{ p.hayAhorro }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#8A836D;text-decoration:line-through">{{ p.normalTxt }}</span><span style="font-size:12px;font-weight:600;background:#E9E6DE;border-radius:6px;padding:3px 8px">−{{ p.pct }}%</span></sc-if>
+</div>
+<span style="font-size:13px;color:#6A665A">{{ p.nivelesTxt }}</span>
+<sc-if value="{{ p.hayTallas }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ p.tallas }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.pick }}" style="min-width:44px;height:40px;padding:0 12px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};font-size:14px">{{ t.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<button onClick="{{ p.pedir }}" disabled="{{ p.bloqueado }}" style="margin-top:auto;border:0;background:#2F2D27;color:#F3F2F2;padding:15px;border-radius:999px;font-size:13px;letter-spacing:.12em;font-weight:500" style-hover="background:#4B483F">{{ p.btn }}</button>
+</div>
+</article>
+</sc-for>
+</div>
+<p style="margin:0;font-size:14px;color:#6A665A">Pagas y retiras en recepción. Cada compra de merch también suma 1 ★ por cada $5.</p>
+</section>
+
+<footer style="display:flex;justify-content:center;padding:8px 0 4px;color:#4B483F"><a class="by33r by33r--light" href="https://33rec.github.io/?utm_source=core-studio&utm_medium=powered_by&utm_campaign=credit" target="_blank" rel="noopener" referrerpolicy="origin" title="Sitio y sistema hechos por 33r" aria-label="powered by 33r, sitio hecho por 33r"><span>powered by</span> <b>33r</b></a></footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsapp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;},&quot;demo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Modo&quot;},&quot;urlInicio&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;index.html&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;},&quot;urlEstrellas&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;estrellas.html&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;},&quot;supabaseUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://jukpaqtriemqvxormrgb.supabase.co&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;},&quot;supabaseKey&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Conexión&quot;}}">
+class Component extends DCLogic {
+  state = { cargando: true, cat: null, socia: null, tallas: {}, demoAuto: false };
+
+  get url() { return String(this.props.supabaseUrl || 'https://jukpaqtriemqvxormrgb.supabase.co').replace(/\/+$/, ''); }
+  get key() { return String(this.props.supabaseKey || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp1a3BhcXRyaWVtcXZ4b3JtcmdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzODY1ODQsImV4cCI6MjEwNTk2MjU4NH0.4PPIVK2HvvgwrGEtNVn7CozqDCldvlFWnK2rpgrOmHE'); }
+  get demo() { return !!this.props.demo || /[?&]demo=1/.test(location.search) || this.state.demoAuto; }
+
+  async _rpc(fn, args) {
+    const res = await fetch(this.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: this.key, Authorization: 'Bearer ' + this.key }, body: JSON.stringify(args || {}) });
+    const j = await res.json().catch(() => null);
+    if (!res.ok) { const e = new Error((j && j.message) || 'Error'); e.code = j && j.code; throw e; }
+    return j;
+  }
+
+  async componentDidMount() {
+    let cat = null, socia = null;
+    if (!this.demo) {
+      try { cat = await this._rpc('cs_catalogo'); }
+      catch (e) { if (e.code === 'PGRST202' || /Could not find the function/i.test(e.message)) this.setState({ demoAuto: true }); }
+    }
+    if (this.demo) { cat = this._mockCat(); socia = /[?&]socia=0/.test(location.search) ? null : this._mockSocia(); }
+    else {
+      let t = null; try { t = localStorage.getItem('cs_token'); } catch (e) {}
+      if (t) { try { socia = await this._rpc('cs_tarjeta', { p_token: t }); } catch (e) {} }
+    }
+    this.setState({ cargando: false, cat, socia });
+  }
+
+  _mockCat() {
+    return {
+      niveles: [
+        { nombre: 'Core', desde: 0, desc_eventos: 0, desc_merch: 0, prioridad_merch: false, beneficios: 'Acumulas estrellas desde tu primera clase.' },
+        { nombre: 'Glow', desde: 30, desc_eventos: 10, desc_merch: 10, prioridad_merch: false, beneficios: '10% en eventos pagos y 10% en merch.' },
+        { nombre: 'Icon', desde: 100, desc_eventos: 20, desc_merch: 15, prioridad_merch: true, beneficios: '20% en eventos pagos, 15% en merch y prioridad en lanzamientos de merch.' }
+      ],
+      merch: [
+        { id: 1, nombre: 'Top Core', descripcion: 'Ejemplo de producto', precio: 28, tallas: 'XS,S,M,L', solo_icon: false },
+        { id: 2, nombre: 'Leggings Core', descripcion: 'Ejemplo de producto', precio: 42, tallas: 'XS,S,M,L', solo_icon: false },
+        { id: 3, nombre: 'Medias antideslizantes', descripcion: 'Ejemplo de producto', precio: 12, tallas: '', solo_icon: false },
+        { id: 4, nombre: 'Edición limitada', descripcion: 'Ejemplo de preventa', precio: 35, tallas: 'S,M,L', solo_icon: true }
+      ]
+    };
+  }
+  _mockSocia() { return { nombre: 'Valentina Ruiz', codigo: 'CS-7K3Q9', estrellas: 42, nivel: { actual: { nombre: 'Glow', desde: 30, desc_eventos: 10, desc_merch: 10, prioridad_merch: false }, siguiente: { nombre: 'Icon', desde: 100 } } }; }
+
+  renderVals() {
+    const s = this.state, cat = s.cat || { niveles: [], merch: [] }, so = s.socia;
+    const act = so && so.nivel && so.nivel.actual, sig = so && so.nivel && so.nivel.siguiente;
+    const niveles = cat.niveles || [];
+    const money = n => '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
+    const primer = so ? String(so.nombre).trim().split(/\s+/)[0] : '';
+    const esIcon = act && act.prioridad_merch;
+    const num = String(this.props.whatsapp || '593961662986').replace(/\D/g, '');
+    const wa = txt => 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt);
+    const conDesc = niveles.filter(n => n.desc_merch > 0);
+    const merch = (cat.merch || []).map(p => {
+      const precio = Number(p.precio);
+      const pct = act ? Number(act.desc_merch) || 0 : 0;
+      const tu = precio * (1 - pct / 100);
+      const tallas = String(p.tallas || '').split(',').map(x => x.trim()).filter(Boolean);
+      const sel = s.tallas[p.id] || '';
+      const bloqueado = !!p.solo_icon && !!so && !esIcon;
+      const faltaTalla = tallas.length > 0 && !sel;
+      const btn = bloqueado ? 'Solo nivel Icon por ahora' : (so ? (faltaTalla ? 'Elige tu talla' : 'Pedir a ' + money(tu)) : 'Pedir por WhatsApp');
+      return {
+        nombre: p.nombre, descripcion: p.descripcion || '', hayDesc: !!p.descripcion,
+        foto: p.foto_url || '', hayFoto: !!p.foto_url, sinFoto: !p.foto_url, soloIcon: !!p.solo_icon,
+        precioTxt: money(so ? tu : precio), normalTxt: money(precio), hayAhorro: !!so && pct > 0, pct,
+        nivelesTxt: so ? (pct > 0 ? 'Precio ' + act.nombre + ' con tu ' + pct + '% de descuento' : 'Llega a Glow para tener descuento') : conDesc.map(n => n.nombre + ' ' + money(precio * (1 - n.desc_merch / 100))).join(' · '),
+        tallas: tallas.map(t => ({ label: t, bg: t === sel ? '#2F2D27' : 'transparent', fg: t === sel ? '#F3F2F2' : '#2F2D27', bd: t === sel ? '#2F2D27' : '#C6C1B2', pick: () => this.setState({ tallas: Object.assign({}, s.tallas, { [p.id]: t }) }) })),
+        hayTallas: tallas.length > 0, bloqueado: bloqueado || (!!so && faltaTalla), btn,
+        pedir: () => {
+          const talla = sel ? ' talla ' + sel : '';
+          const msg = so
+            ? 'Hola Core Studio, soy ' + so.nombre + ' (' + so.codigo + ', nivel ' + act.nombre + '). Quiero ' + p.nombre + talla + ' a mi precio socia de ' + money(tu) + '.'
+            : 'Hola Core Studio, quiero información sobre ' + p.nombre + talla + ' (' + money(precio) + ').';
+          window.open(wa(msg), '_blank');
+        }
+      };
+    });
+    const resumen = act ? ((act.desc_merch || act.desc_eventos) ? 'Tus precios ya incluyen ' + [act.desc_merch ? act.desc_merch + '% en merch' : '', act.desc_eventos ? act.desc_eventos + '% en eventos pagos' : ''].filter(Boolean).join(' y ') + (act.prioridad_merch ? ', más prioridad en lanzamientos.' : '.') : 'Sigue sumando estrellas para desbloquear descuentos.') : '';
+    return {
+      volver: () => { location.href = this.props.urlInicio || 'Core%20Studio%20%C2%B7%20Landing%20v3.dc.html'; },
+      tarjetaTxt: (typeof window !== 'undefined' && window.innerWidth < 400) ? 'TARJETA' : 'MI TARJETA',
+      demo: this.demo, inicio: this.props.urlInicio || 'Core%20Studio%20%C2%B7%20Landing%20v3.dc.html', urlEstrellas: this.props.urlEstrellas || 'Core%20Studio%20%C2%B7%20Mis%20estrellas.dc.html',
+      conSocia: !!so, sinSocia: !so && !s.cargando, primer, estrellas: so ? String(so.estrellas) : '', nivel: act ? act.nombre : '', resumen,
+      haySig: !!sig, faltan: sig && so ? 'Te faltan ' + (sig.desde - so.estrellas) + ' ★ para ' + sig.nombre : '',
+      niveles: niveles.map(n => { const tuyo = !!act && act.nombre === n.nombre; const top = n.prioridad_merch; return { nombre: n.nombre, desde: n.desde === 0 ? 'DESDE TU 1ª CLASE' : 'DESDE ' + n.desde + ' ★', beneficios: n.beneficios, tuyo,
+        bg: top ? '#2F2D27' : (n.desc_merch ? '#E5E1D6' : '#F9F8F7'), fg: top ? '#F3F2F2' : '#2F2D27', bd: tuyo ? '#A69E85' : (top ? '#2F2D27' : '#DCD8CC') }; }),
+      merchNota: so ? 'Precios para tu nivel ' + (act ? act.nombre : '') : 'Abre tu tarjeta para ver tu precio',
+      merch, cargando: s.cargando, vacio: !s.cargando && merch.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>
