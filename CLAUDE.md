@@ -63,10 +63,10 @@ Léelo completo antes de tocar cualquier cosa. Traspaso hecho el 12-dic-2026 des
     ├── herramientas/paginas.mjs    Extraer / empaquetar / validar páginas empaquetadas
     ├── fuentes-diseno/     Archivos de diseño originales (.dc.html + support.js) y EFECTOS-CORE-DERMABELLE.md
     ├── logos-originales/   Logos como los entregó el cliente
-    ├── fotos-originales/   Fotos en alta (sesión DSC y 1° aniversario)
-    ├── historial/          CONTEXTO-CLAUDE de sept-2026 (desactualizado) y copia vieja del repo
-    ├── otros-proyectos/dermabelle/  Otro negocio, otro repo (ver su LEEME)
-    └── negocio/            PRIVADO, no se sube: SECRETOS.md, originales con claves, capturas del chat
+    ├── historial/          CONTEXTO-CLAUDE de sept-2026 (desactualizado)
+    └── otros-proyectos/dermabelle/  Otro negocio, otro repo (ver su LEEME)
+
+Fuera del repo (solo en la computadora del dueño, carpeta «solo-mi-computadora»): negocio/ (SECRETOS.md, originales con claves, capturas del chat), fotos-originales/ en alta y una copia vieja del repo. Si necesitas una clave o una foto en alta, pídemela.
 ```
 
 ## 6. Cómo editar cada tipo de archivo
